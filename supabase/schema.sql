@@ -35,3 +35,9 @@ create policy "Anyone can read the menu"
   for select
   to anon, authenticated
   using (true);
+
+-- 5. The price rule: every dish costs more than 0. The database itself refuses
+--    any other price, whoever writes it (the site, Michal's form, the SQL Editor).
+alter table public.menu_items drop constraint if exists menu_items_price_positive;
+alter table public.menu_items
+  add constraint menu_items_price_positive check (price > 0);
